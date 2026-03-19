@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --ocean-deep:    #0B2545;
+  --ocean-mid:     #134074;
+  --ocean-bright:  #1B6CA8;
+  --lagoon:        #2EC4B6;
+  --lagoon-light:  #3DDDD0;
+  --seafoam:       #A8DADC;
+  --sage:          #52B788;
+  --sage-light:    #74C69D;
+  --sand:          #F4E9D0;
+  --sand-warm:     #EDD5A3;
+  --ivory:         #FAFAF7;
+  --coral-accent:  #E07A5F;
+  --gold-accent:   #C9A84C;
+
+  --bg-primary:    var(--ivory);
+  --bg-card:       #FFFFFF;
+  --bg-dark:       var(--ocean-deep);
+  --text-primary:  var(--ocean-deep);
+  --text-secondary:#4A6B8A;
+  --text-muted:    #8BAABF;
+  --border:        rgba(11,37,69,0.10);
+  --shadow-sm:     0 2px 12px rgba(11,37,69,0.08);
+  --shadow-md:     0 8px 32px rgba(11,37,69,0.12);
+  --shadow-lg:     0 20px 60px rgba(11,37,69,0.18);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--sand); }
+::-webkit-scrollbar-thumb { background: var(--lagoon); border-radius: 3px; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+button { cursor: pointer; font-family: var(--font-body); border: none; outline: none; }
+input, textarea { font-family: var(--font-body); outline: none; }
+a { text-decoration: none; color: inherit; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes float  { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+@keyframes shimmer { 0%{background-position:-200% center;} 100%{background-position:200% center;} }
+@keyframes ripple { 0%{transform:scale(0);opacity:.6;} 100%{transform:scale(4);opacity:0;} }
+
+.fade-up { animation: fadeUp 0.6s ease both; }
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+.lagoon-bg {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(46,196,182,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(19,64,116,0.08) 0%, transparent 60%),
+    var(--bg-primary);
+}
